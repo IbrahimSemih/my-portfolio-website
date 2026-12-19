@@ -64,7 +64,6 @@ function Home() {
             fetchPriority="high"
             decoding="async"
           />
-          <div className="hero-sticker">2 apps live on Play</div>
         </div>
       </section>
 

@@ -1,32 +1,52 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import ScreenshotGallery from '../components/ScreenshotGallery';
+import packmixerIcon from '../assets/projects/packmixer/icon.webp';
 import packmixerMixer from '../assets/projects/packmixer/mixer.webp';
 import packmixerPicker from '../assets/projects/packmixer/texture-picker.webp';
 import packmixerHome from '../assets/projects/packmixer/home.webp';
+import ibanIcon from '../assets/projects/iban-cuzdanim/icon.webp';
+import ibanHome from '../assets/projects/iban-cuzdanim/home.webp';
+import ibanDetails from '../assets/projects/iban-cuzdanim/iban-details.webp';
+import ibanAdd from '../assets/projects/iban-cuzdanim/add-iban.webp';
+import ibanCards from '../assets/projects/iban-cuzdanim/cards.webp';
+import ibanAddCard from '../assets/projects/iban-cuzdanim/add-card.webp';
+import napsakIcon from '../assets/projects/napsak/icon.webp';
+import napsakHome from '../assets/projects/napsak/home.webp';
+import napsakPoll from '../assets/projects/napsak/live-poll.webp';
+import napsakDate from '../assets/projects/napsak/date-poll.webp';
+import napsakWheel from '../assets/projects/napsak/wheel.webp';
+import napsakGuest from '../assets/projects/napsak/guest-vote.webp';
+import stockIcon from '../assets/projects/smartstock/icon.webp';
+import stockHome from '../assets/projects/smartstock/home.webp';
+import stockProducts from '../assets/projects/smartstock/products.webp';
+import stockHistory from '../assets/projects/smartstock/history.webp';
+import stockReports from '../assets/projects/smartstock/reports.webp';
+import stockDark from '../assets/projects/smartstock/dark.webp';
 import './Projects.css';
 
 /* ---------- Card artwork ---------- */
 
-function IbanArt() {
+/* Phone screenshots: the first one in front, the others fanned out behind it.
+   A full-width card has room for two more at the outer edges. */
+function PhoneCover({ shots, tone, wide }) {
+  const [front, left, right, ...rest] = shots;
+  const [farLeft, farRight] = wide ? rest : [];
   return (
-    <div className="art art-iban art--cobalt">
-      <div className="art-phone">
-        <div className="art-block art-block--ink" />
-        <div className="art-block art-block--soft" />
-        <div className="art-block art-block--soft" />
-      </div>
+    <div className={`art art-phones art--${tone}`}>
+      {farLeft && <img className="art-screen art-screen--far-left" src={farLeft.src} alt="" width={farLeft.width} height={farLeft.height} />}
+      {left && <img className="art-screen art-screen--left" src={left.src} alt="" width={left.width} height={left.height} />}
+      <img className="art-screen art-screen--front" src={front.src} alt={front.alt} width={front.width} height={front.height} />
+      {right && <img className="art-screen art-screen--right" src={right.src} alt="" width={right.width} height={right.height} />}
+      {farRight && <img className="art-screen art-screen--far-right" src={farRight.src} alt="" width={farRight.width} height={farRight.height} />}
     </div>
   );
 }
 
-function StockArt() {
-  return (
-    <div className="art art-stock art--sun">
-      {[60, 85, 40, 100, 25].map((h, i) => (
-        <div key={i} className={`art-bar${i === 3 ? ' art-bar--light' : ''}`} style={{ height: `${h}%` }} />
-      ))}
-    </div>
-  );
+/* Cover built from real screenshots; the first one in the list leads. */
+function ShotCover({ shots, tone = 'ink', wide }) {
+  const [first] = shots;
+  if (first.height > first.width) return <PhoneCover shots={shots} tone={tone} wide={wide} />;
+  return <img className="art art-shot" src={first.src} alt={first.alt} width={first.width} height={first.height} />;
 }
 
 function DocArt() {
@@ -109,39 +129,194 @@ const sides = [
     id: 'mobile',
     index: '01',
     title: 'Mobile',
-    hint: '2 apps on Google Play',
-    stack: 'Flutter · Dart · Riverpod · Firebase',
+    hint: '3 apps on Google Play',
+    stack: 'Flutter · Dart · Riverpod · Supabase · Firebase',
     idle: PhonesIdle,
     projects: [
       {
+        id: 'napsak',
+        title: 'Napsak',
+        icon: napsakIcon,
+        desc: 'A polling app where groups of friends decide together where to eat, what to watch or which day to meet.',
+        features: [
+          'Live polls: add the options, share the link and watch the result update as votes come in',
+          'Date and time polls: everyone marks when they are free, and the app scores the slots and highlights the best one',
+          'Tie-breaks: the poll owner has the final say, a second round runs, or a wheel with a server-decided result is spun',
+          'No app needed: friends without it vote as guests on the web, from the shared link',
+        ],
+        tags: [
+          'Flutter',
+          'Dart',
+          'Riverpod',
+          'go_router',
+          'Supabase',
+          'PostgreSQL',
+          'Firebase Cloud Messaging',
+          'Vercel',
+          'RLS',
+          'Realtime',
+          'Edge Functions',
+          'Crashlytics',
+          'pgTAP',
+          'GitHub Actions',
+        ],
+        store: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=tr.net.napsak',
+        tone: 'mint',
+        featured: true,
+        shots: [
+          {
+            src: napsakHome,
+            width: 924,
+            height: 2000,
+            caption: 'Open decisions and groups',
+            alt: 'Napsak home screen with a decision waiting for a vote and other open polls',
+          },
+          {
+            src: napsakPoll,
+            width: 924,
+            height: 2000,
+            caption: 'Live poll results',
+            alt: 'Live poll about where to eat, showing the share of votes for each place',
+          },
+          {
+            src: napsakDate,
+            width: 924,
+            height: 2000,
+            caption: 'Finding a date that suits everyone',
+            alt: 'Date poll grid with who can make each time slot, and the best slot highlighted',
+          },
+          {
+            src: napsakWheel,
+            width: 924,
+            height: 2000,
+            caption: 'Tie-break wheel',
+            alt: 'Wheel spinning between two tied options, landing on one of them',
+          },
+          {
+            src: napsakGuest,
+            width: 924,
+            height: 2000,
+            caption: 'Voting from the web, no app needed',
+            alt: 'Guest voting page opened from a shared link in the browser',
+          },
+        ],
+      },
+      {
         id: 'iban',
         title: 'IBAN Cüzdanım',
-        desc: 'Every IBAN in one pocket.',
+        icon: ibanIcon,
+        desc: 'Keeps your IBANs and bank cards encrypted, on your phone only. Copy in one tap or share as a QR code.',
         features: [
-          'Store IBANs from every bank in one place',
-          'Add a new IBAN by scanning a QR code',
-          'Pin favourites for quick sharing',
-          'Edit and organise in a couple of taps',
+          'Add an IBAN by scanning its QR code, and share any saved one the same way',
+          'Validates every IBAN with its check digits (MOD-97) and detects the bank from the number',
+          'Encrypts sensitive fields with AES-256-GCM; IBAN and card details are never sent to a server',
+          'Locks with a PIN or biometrics, on launch and after a set time in the background, with a cooldown after repeated failed attempts',
         ],
-        tags: ['Flutter', 'Riverpod'],
+        tags: [
+          'Flutter',
+          'Dart',
+          'Riverpod',
+          'SQLite',
+          'Flutter Secure Storage',
+          'AES-256-GCM',
+          'local_auth',
+          'Google Play Billing',
+          'Google AdMob',
+        ],
         store: 'Google Play',
         url: 'https://play.google.com/store/apps/details?id=com.ibrahim.iban_wallet',
-        art: IbanArt,
+        tone: 'cobalt',
+        shots: [
+          {
+            src: ibanHome,
+            width: 900,
+            height: 2000,
+            caption: 'Saved IBANs',
+            alt: 'IBAN Cüzdanım home screen listing saved IBANs with copy, share and delete actions',
+          },
+          {
+            src: ibanDetails,
+            width: 900,
+            height: 2000,
+            caption: 'IBAN details with QR code',
+            alt: 'IBAN details screen showing the account and a QR code for sharing it',
+          },
+          {
+            src: ibanAdd,
+            width: 900,
+            height: 2000,
+            caption: 'Adding an IBAN, bank detected',
+            alt: 'New IBAN form where the bank has been detected from the number',
+          },
+          {
+            src: ibanCards,
+            width: 900,
+            height: 2000,
+            caption: 'Saved bank cards',
+            alt: 'Cards tab listing saved bank cards with copy, share and delete actions',
+          },
+          {
+            src: ibanAddCard,
+            width: 900,
+            height: 2000,
+            caption: 'Adding a bank card',
+            alt: 'New card form with a live preview of the bank card',
+          },
+        ],
       },
       {
         id: 'smartstock',
         title: 'SmartStock',
-        desc: 'Stock tracking for small shops.',
+        icon: stockIcon,
+        desc: 'Stock tracking for small businesses: manage products, stock movements and reports from your phone.',
         features: [
-          'Barcode scanning for fast stock entry',
-          'Low-stock alerts before shelves run empty',
-          'Secure sign-in with Firebase Auth',
-          'Export business reports to PDF and Excel',
+          'Scan a barcode or QR code with the camera to find a product or add a new one',
+          'Stock in and out history with date filters, and in-app alerts when an item drops below its set limit',
+          'Daily, monthly, most-moved and stock value reports, with export to PDF and Excel',
+          'Data stays on the device in SQLite, with optional Firebase backup and separate data for each account',
         ],
-        tags: ['Flutter', 'Firebase', 'SQLite'],
+        tags: ['Flutter', 'Dart', 'Provider', 'SQLite', 'Firebase Authentication', 'Cloud Firestore', 'Material 3'],
         store: 'Google Play',
         url: 'https://play.google.com/store/apps/details?id=com.devisb.stock_management',
-        art: StockArt,
+        tone: 'sun',
+        shots: [
+          {
+            src: stockHome,
+            width: 900,
+            height: 2000,
+            caption: 'Dashboard',
+            alt: 'SmartStock dashboard with product, stock and low-stock totals',
+          },
+          {
+            src: stockProducts,
+            width: 900,
+            height: 2000,
+            caption: 'Products and stock levels',
+            alt: 'Product list with search, category and brand filters, prices and stock levels',
+          },
+          {
+            src: stockHistory,
+            width: 900,
+            height: 2000,
+            caption: 'Stock history',
+            alt: 'Stock history listing items in and out with dates',
+          },
+          {
+            src: stockReports,
+            width: 900,
+            height: 2000,
+            caption: 'Reports and export',
+            alt: 'Reports screen with Excel and PDF export and stock movement reports',
+          },
+          {
+            src: stockDark,
+            width: 900,
+            height: 2000,
+            caption: 'Dark theme',
+            alt: 'SmartStock dashboard in the dark theme',
+          },
+        ],
       },
     ],
   },
@@ -156,6 +331,7 @@ const sides = [
       {
         id: 'packmixer',
         title: 'PackMixer',
+        icon: packmixerIcon,
         desc: 'Mix the best parts of your favourite Minecraft texture packs into one, right in the browser.',
         features: [
           'Packs split into 18 categories: take the sword from one, the armour from another, or pick texture by texture',
@@ -242,16 +418,23 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 /* ---------- Project card ---------- */
 
-function ProjectCard({ id, title, desc, features, tags, store, url, art, shots, featured, order }) {
+const MAX_TAGS = 3;
+const MAX_TAGS_FEATURED = 8;
+
+function ProjectCard({ id, title, icon, desc, features, tags, store, url, art, shots, tone, featured, order }) {
   const [open, setOpen] = useState(false);
   const Art = art;
   const detailsId = `proj-${id}-details`;
+  // Long stacks stay short until the card is opened; a full-width card has room for more.
+  const maxTags = featured ? MAX_TAGS_FEATURED : MAX_TAGS;
+  const isTrimmed = !open && tags.length > maxTags + 1;
+  const visibleTags = isTrimmed ? tags.slice(0, maxTags) : tags;
 
   return (
     <article className={`proj${featured ? ' proj--featured' : ''}${open ? ' proj--open' : ''}`} style={{ '--order': order }}>
       {shots ? (
         <div className="art-wrap">
-          <img className="art art-shot" src={shots[0].src} alt={shots[0].alt} width={shots[0].width} height={shots[0].height} />
+          <ShotCover shots={shots} tone={tone} wide={featured} />
         </div>
       ) : (
         <div className="art-wrap" aria-hidden="true">
@@ -267,7 +450,10 @@ function ProjectCard({ id, title, desc, features, tags, store, url, art, shots, 
           aria-controls={detailsId}
           onClick={() => setOpen((o) => !o)}
         >
-          <span>{title}</span>
+          <span className="proj-name">
+            {icon && <img className="proj-icon" src={icon} alt="" width="44" height="44" />}
+            {title}
+          </span>
           <span className="proj-plus" aria-hidden="true" />
           <span className="sr-only">{open ? ' — hide details' : ' — show details'}</span>
         </button>
@@ -287,9 +473,15 @@ function ProjectCard({ id, title, desc, features, tags, store, url, art, shots, 
 
       <div className="proj-foot">
         <ul className="proj-tags mono" aria-label="Built with">
-          {tags.map((t) => (
+          {visibleTags.map((t) => (
             <li key={t}>{t}</li>
           ))}
+          {isTrimmed && (
+            <li>
+              +{tags.length - maxTags}
+              <span className="sr-only"> more, open details to see all</span>
+            </li>
+          )}
         </ul>
         {url && (
           <a className="proj-store mono" href={url} target="_blank" rel="noopener noreferrer">

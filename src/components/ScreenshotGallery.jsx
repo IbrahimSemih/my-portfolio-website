@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './ScreenshotGallery.css';
 
+const isPortrait = ({ width, height }) => height > width;
+
 function Chevron({ flip }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
@@ -60,7 +62,7 @@ function Lightbox({ title, shots, start, onClose }) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <figure className="lightbox-figure">
+      <figure className={`lightbox-figure${isPortrait(shot) ? ' lightbox-figure--portrait' : ''}`}>
         <img key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
         <figcaption className="lightbox-bar">
           <span className="lightbox-caption" aria-live="polite">
@@ -95,10 +97,12 @@ function Lightbox({ title, shots, start, onClose }) {
 
 function ScreenshotGallery({ title, shots }) {
   const [start, setStart] = useState(null);
+  // Phone screens are narrow, so they all fit on one row.
+  const columns = isPortrait(shots[0]) ? Math.min(shots.length, 5) : 3;
 
   return (
     <>
-      <ul className="shots" aria-label={`${title} screenshots`}>
+      <ul className="shots" style={{ '--columns': columns }} aria-label={`${title} screenshots`}>
         {shots.map(({ src, caption, width, height }, i) => (
           <li key={src}>
             <button type="button" className="shot" onClick={() => setStart(i)} aria-label={`Enlarge screenshot: ${caption}`}>

@@ -5,7 +5,7 @@
   margin: 16px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -126,6 +126,11 @@
 .lightbox-actions button:hover {
   background: var(--paper);
   color: var(--ink);
+}
+
+/* Keep the caption and buttons close to a narrow phone screenshot */
+.lightbox-figure--portrait .lightbox-bar {
+  max-width: 460px;
 }
 
 /* Keep the page still behind the lightbox, without a scrollbar jump */

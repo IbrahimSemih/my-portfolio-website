@@ -12,7 +12,6 @@
   /* Project art palette — give each new project one of these as its
      artwork background (.art--cobalt, .art--sun …) so the grid stays coherent. */
   --art-cobalt: #1d3bff;
-  --art-cobalt-tint: #e2e6ff;
   --art-sun: #ffc93c;
   --art-mint: #7cf0a9;
   --art-lilac: #b9a6ff;
