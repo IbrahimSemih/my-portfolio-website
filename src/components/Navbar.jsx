@@ -1,18 +1,41 @@
+import { useEffect, useState } from 'react';
+import { observeActiveSection } from '../hooks/useReveal';
 import './Navbar.css';
 
-function Navbar({ scrollToSection, refs }) {
+const links = [
+  { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+];
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => observeActiveSection(['top', ...links.map((l) => l.id)], setActive), []);
+
   return (
-    <nav className="navbar">
-      <div className="container">
-        <h2 className="logo" onClick={() => scrollToSection(refs.homeRef)}>Ibrahim Semih Bakir</h2>
-        <ul className="nav-links">
-          <li><button onClick={() => scrollToSection(refs.homeRef)}>Home</button></li>
-          <li><button onClick={() => scrollToSection(refs.aboutRef)}>About Me</button></li>
-          <li><button onClick={() => scrollToSection(refs.projectsRef)}>Projects</button></li>
-          <li><button onClick={() => scrollToSection(refs.contactRef)}>Contact</button></li>
-        </ul>
+    <header className={`navbar${scrolled ? ' navbar--scrolled' : ''}`}>
+      <div className="container navbar-inner">
+        <a href="#top" className="navbar-logo" aria-label="İbrahim Semih Bakır — back to top">
+          isb<span className="accent">.</span>
+        </a>
+        <nav className="navbar-links mono" aria-label="Main">
+          {links.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>
+              <span className="link-grow">{label}</span>
+            </a>
+          ))}
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }
 

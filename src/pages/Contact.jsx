@@ -1,113 +1,80 @@
-import { FaEnvelope, FaLinkedin, FaGithub, FaTwitter, FaMapMarkerAlt, FaPhone, FaInstagram } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
 import './Contact.css';
 
-function Contact() {
-  const contactInfo = [
-    {
-      icon: <FaEnvelope />,
-      title: 'Email',
-      value: 'ibrahimsemihbakr@gmail.com',
-      link: 'mailto:ibrahimsemihbakr@gmail.com',
-      description: 'For project proposals and collaborations'
-    },
-    {
-      icon: <FaMapMarkerAlt />,
-      title: 'Location',
-      value: 'İzmir, Turkey',
-      description: 'Open to remote work'
-    }
-  ];
+const EMAIL = 'ibrahimsemihbakr@gmail.com';
 
-  const socialLinks = [
-    { 
-      icon: <FaLinkedin />, 
-      url: 'https://www.linkedin.com/in/ibrahim-semih-bak%C4%B1r-928568236/', 
-      label: 'LinkedIn',
-      description: 'Professional network'
-    },
-    { 
-      icon: <FaGithub />, 
-      url: 'https://github.com/IbrahimSemih', 
-      label: 'GitHub',
-      description: 'Code repository'
-    },
-          { 
-        icon: <FaInstagram />, 
-        url: 'https://www.instagram.com/i.semih35/', 
-        label: 'Instagram',
-        description: 'Social updates'
-      },
-  ];
+const socials = [
+  { label: 'GitHub', url: 'https://github.com/IbrahimSemih' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ibrahim-semih-bak%C4%B1r-928568236/' },
+  { label: 'Instagram', url: 'https://www.instagram.com/i.semih35/' },
+];
+
+function CopyEmail() {
+  const [status, setStatus] = useState('idle'); // idle | copied | failed
+  const timer = useRef();
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setStatus('copied');
+    } catch {
+      setStatus('failed');
+    }
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus('idle'), 2200);
+  };
+
+  const label = status === 'copied' ? 'Copied ✓' : status === 'failed' ? 'Copy failed' : 'Copy';
 
   return (
-    <div className="contact-container">
-      <div className="contact-header">
-        <h1>Get In Touch</h1>
-        <p className="contact-subtitle">
-          If you'd like to work with me on your projects or have any questions, 
-          please don't hesitate to reach out. I'll get back to you as soon as possible.
-        </p>
-      </div>
+    <>
+      <button type="button" className={`copy-btn mono copy-btn--${status}`} onClick={copy}>
+        {label}
+        <span className="sr-only"> email address</span>
+      </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {status === 'copied' ? 'Email address copied to clipboard' : status === 'failed' ? 'Could not copy the email address' : ''}
+      </span>
+    </>
+  );
+}
 
-      <div className="contact-content">
-        <div className="contact-info-section">
-          <h2>Contact Information</h2>
-          <div className="contact-info-cards">
-            {contactInfo.map(({ icon, title, value, link, description }) => (
-              <div key={title} className="contact-info-card">
-                <div className="contact-icon">{icon}</div>
-                <div className="contact-details">
-                  <h3>{title}</h3>
-                  {link ? (
-                    <a href={link} className="contact-link">{value}</a>
-                  ) : (
-                    <span className="contact-value">{value}</span>
-                  )}
-                  <p className="contact-description">{description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="social-section">
-          <h2>Social Media</h2>
-          <p className="social-subtitle">Follow me on social media and check out my projects</p>
-          <div className="social-links">
-            {socialLinks.map(({ icon, url, label, description }) => (
-              <a
-                key={label}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-link"
-                aria-label={label}
-              >
-                <div className="social-icon">{icon}</div>
-                <div className="social-content">
-                  <span className="social-name">{label}</span>
-                  <span className="social-description">{description}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="cta-section">
-          <div className="cta-card">
-            <h3>Let's Work Together!</h3>
-            <p>
-              Don't hesitate to reach out for new projects, collaborations, or just to say hello. 
-              I'm open to all kinds of suggestions and would be happy to help you.
-            </p>
-            <a href="mailto:ibrahimsemihbakr@gmail.com" className="cta-button">
-              <FaEnvelope style={{ marginRight: '8px' }} />
-              Get In Touch Now
+function Contact() {
+  return (
+    <footer id="contact" className="contact" aria-labelledby="contact-title">
+      <div className="container contact-inner">
+        <h2 id="contact-title" className="mono contact-label" data-reveal>
+          Got an idea?
+        </h2>
+        <a href={`mailto:${EMAIL}`} className="contact-big" data-reveal style={{ '--reveal-delay': '100ms' }}>
+          Say hi{' '}
+          <span className="contact-big-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <div className="contact-bar">
+          <div className="contact-email-row">
+            <a href={`mailto:${EMAIL}`} className="contact-email">
+              {EMAIL}
             </a>
+            <CopyEmail />
           </div>
+          <ul className="contact-socials mono">
+            {socials.map(({ label, url }) => (
+              <li key={label}>
+                <a href={url} target="_blank" rel="noopener noreferrer">
+                  <span className="link-grow">{label}</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="mono contact-copy">© 2026 İbrahim Semih Bakır</p>
       </div>
-    </div>
+    </footer>
   );
 }
 

@@ -1,106 +1,310 @@
-.home-content {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start; /* solda hizalama */
-    gap: 4rem;
-    padding: 3rem 2rem;
-    max-width: 1100px;
-    margin: 0 auto; /* ortalamak için */
-    text-align: left;
+/* ---------- Hero ---------- */
+
+.hero {
+  padding-top: 32px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-end;
+}
+
+.hero-text {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+/* Staggered entrance on first load */
+.hero-in {
+  animation: rise 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  margin-bottom: 40px;
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 169, 96, 0.5);
   }
-  
-  .image-area {
-    flex-shrink: 0;
+  100% {
+    box-shadow: 0 0 0 10px rgba(31, 169, 96, 0);
   }
-  
-  .profile-image {
-    width: 320px;       /* daha büyük */
-    height: 320px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 30px #e94560cc;
-    border: 6px solid #e94560;
-    transition: transform 0.3s ease;
+}
+
+.hero-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(64px, 10.5vw, 156px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-amp {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.hero-title:hover .hero-amp {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.hero-sub {
+  margin: 40px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--ink:hover {
+  color: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.btn--ink svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn--ink:hover svg {
+  transform: translateY(3px);
+}
+
+.btn--ghost {
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:active {
+  transform: translate(0, 0) scale(0.97);
+  box-shadow: none;
+}
+
+/* ---------- Photo ---------- */
+
+.hero-photo-wrap {
+  flex: 1 1 300px;
+  max-width: 360px;
+  position: relative;
+}
+
+.hero-in--photo {
+  animation-name: photo-in;
+  animation-duration: 1s;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-4deg);
   }
-  
-  .profile-image:hover {
-    transform: scale(1.05);
+  to {
+    opacity: 1;
+    transform: none;
   }
-  
-  .text-area {
-    max-width: 600px;
+}
+
+.hero-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--stone);
+  border-radius: 28px;
+  transform: rotate(3deg);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hero-photo-wrap:hover .hero-photo {
+  transform: rotate(0deg) scale(1.01);
+}
+
+.hero-sticker {
+  position: absolute;
+  left: -28px;
+  bottom: 28px;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 20px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1.5px solid var(--ink);
+  transform: rotate(-6deg);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hero-photo-wrap:hover .hero-sticker {
+  transform: rotate(-2deg) translateY(-6px);
+}
+
+/* ---------- Stack marquee ---------- */
+
+.stack-band {
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  padding: 22px 0;
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.stack-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+.marquee-row li {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
-  
-  .text-area h1 {
-    font-size: 3.2rem;
-    margin-bottom: 0.5rem;
-    color: #e94560;
-    line-height: 1.1;
-    font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 16px;
+    padding-bottom: 72px;
+    gap: 40px;
   }
-  
-  .text-area h2 {
-    font-size: 2rem;
-    margin-bottom: 0.8rem;
-    color: #f5f5f5;
-    line-height: 1.2;
-    font-weight: 600;
+
+  .hero-title {
+    font-size: clamp(52px, 15vw, 64px);
   }
-  
-  .text-area p {
-    font-size: 1.1rem;
-    color: #ccc;
-    margin-bottom: 1.8rem;
-    line-height: 1.5;
-    font-weight: 400;
+
+  .hero-status {
+    margin-bottom: 28px;
   }
-  
-  .scroll-down {
-    font-size: 2.2rem;
-    color: #e94560;
-    cursor: pointer;
-    animation: bounce 2s infinite;
-    user-select: none;
+
+  .hero-sub {
+    margin-top: 28px;
   }
-  
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0);}
-    50% { transform: translateY(10px);}
+
+  .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
-  
-  /* Responsive: mobilde alt alta ve ortalı */
-  
-  @media (max-width: 768px) {
-    .home-content {
-      flex-direction: column;
-      text-align: center;
-      justify-content: center;
-      gap: 2rem;
-    }
-  
-    .profile-image {
-      width: 280px;
-      height: 280px;
-      border-width: 5px;
-    }
-  
-    .text-area {
-      max-width: 100%;
-    }
-    
-    .text-area h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.4rem;
-    }
-    
-    .text-area h2 {
-      font-size: 1.6rem;
-      margin-bottom: 0.6rem;
-    }
-    
-    .text-area p {
-      font-size: 1rem;
-      line-height: 1.4;
-    }
+
+  .hero-photo-wrap {
+    max-width: 280px;
+    margin: 0 auto;
   }
-  
+
+  .hero-sticker {
+    left: -12px;
+    font-size: 17px;
+  }
+
+  .marquee-row {
+    font-size: 18px;
+  }
+
+  .marquee-row li {
+    gap: 14px;
+    padding-right: 14px;
+  }
+}
+
+/* Static, wrapped list instead of a moving band */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    width: auto;
+    justify-content: center;
+    padding: 0 var(--gutter);
+  }
+
+  .marquee-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-row[aria-hidden] {
+    display: none;
+  }
+}

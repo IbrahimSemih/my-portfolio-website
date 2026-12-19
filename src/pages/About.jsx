@@ -1,36 +1,42 @@
-import React from 'react';
 import './About.css';
 
-const About = () => {
+const facts = [
+  {
+    mark: 'CE',
+    title: 'Computer Engineering graduate',
+    text: 'Computer Engineer, passionate about building real products.',
+  },
+  {
+    mark: '{ }',
+    title: 'Clean architecture, fast apps',
+    text: 'Cross-platform Flutter apps built on clean architecture.',
+  },
+  {
+    mark: '→',
+    title: 'Phone and browser, end to end',
+    text: 'Expanding into React, Vite and Node.js for modern web apps.',
+  },
+];
+
+function About() {
   return (
-    <section id="about" className="about-section">
-      <div className="about-container">
-        <h2 className="about-title">About Me</h2>
-        <div className="about-content">
-          <p>
-            Hi, I'm <strong>İbrahim Semih Bakır</strong>. I'm a Computer Engineering graduate with a strong passion for technology and mobile development.
-            My main focus is on building cross-platform mobile applications using <strong>Flutter</strong>, where I enjoy combining clean code with great user experiences.
-          </p>
-
-          <p>
-            I’m a curious and self-motivated developer who’s always eager to learn and improve. I value clean architecture, performance, and writing maintainable code.
-            Collaboration is also a big part of my work ethic. I believe in the power of teamwork and effective communication to build meaningful products.
-          </p>
-
-          <p>
-            In addition to mobile development, I’ve recently started diving into web technologies. I’m learning <strong>React.js</strong>, <strong>Vite</strong>, and <strong>Node.js</strong>,
-            aiming to expand my skills into modern web application development as well.
-          </p>
-
-          <p>
-          My goal is to grow as a mobile and web developer, building high-quality cross-platform applications that offer great user experiences.
-I'm passionate about using technology to solve real-world problems, and I aim to contribute to impactful projects—whether on mobile or the web.
-As I deepen my expertise in Flutter, I'm also actively expanding into modern web technologies like React.js and Node.js to become a more versatile full-stack developer.
-          </p>
-        </div>
-      </div>
+    <section id="about" className="about container" aria-labelledby="about-title">
+      <h2 id="about-title" className="mono about-label" data-reveal>
+        About
+      </h2>
+      <ul className="about-grid">
+        {facts.map(({ mark, title, text }, i) => (
+          <li key={title} className="about-item" data-reveal style={{ '--reveal-delay': `${i * 110}ms` }}>
+            <div className="about-mark" aria-hidden="true">
+              {mark}
+            </div>
+            <h3 className="about-title">{title}</h3>
+            <p className="about-text">{text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
-};
+}
 
 export default About;

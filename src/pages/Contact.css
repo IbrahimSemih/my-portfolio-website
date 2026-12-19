@@ -1,270 +1,142 @@
-.contact-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.contact {
+  background: var(--accent);
+  color: var(--ink);
 }
 
-.contact-header {
-  text-align: center;
-  margin-bottom: 4rem;
+.contact a {
+  color: var(--ink);
 }
 
-.contact-header h1 {
-  font-size: 3rem;
-  color: #e94560;
-  margin-bottom: 1rem;
-  font-weight: 700;
+/* Accent background: focus ring switches to ink for contrast */
+.contact :focus-visible {
+  outline-color: var(--ink);
 }
 
-.contact-subtitle {
-  font-size: 1.2rem;
-  color: #ccc;
-  line-height: 1.6;
-  max-width: 600px;
-  margin: 0 auto;
+.contact ::selection {
+  background: var(--ink);
+  color: var(--accent);
 }
 
-.contact-content {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 4rem;
+.contact-inner {
+  padding-top: 120px;
+  padding-bottom: 48px;
 }
 
-/* İletişim Bilgileri Bölümü */
-.contact-info-section h2,
-.social-section h2 {
-  font-size: 2rem;
-  color: #f5f5f5;
-  margin-bottom: 1rem;
-  text-align: center;
+.contact-label {
+  margin: 0;
 }
 
-.contact-info-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.contact-info-card {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  padding: 2rem;
-  border-radius: 1rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  box-shadow: 0 10px 30px rgba(15, 52, 96, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid rgba(233, 69, 96, 0.1);
-}
-
-.contact-info-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
-}
-
-.contact-icon {
-  font-size: 2rem;
-  color: #e94560;
-  background: rgba(233, 69, 96, 0.1);
-  padding: 1rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 60px;
-  height: 60px;
-}
-
-.contact-details h3 {
-  color: #f5f5f5;
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-
-.contact-link {
-  color: #e94560;
+.contact-big {
+  display: inline-block;
+  margin-top: 20px;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
+  font-weight: 800;
+  font-size: clamp(64px, 11vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
 }
 
-.contact-link:hover {
-  color: #ff6f91;
-  text-decoration: underline;
+.contact-big-arrow {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out);
 }
 
-.contact-value {
-  color: #e94560;
-  font-weight: 600;
-  font-size: 1.1rem;
+.contact-big:hover .contact-big-arrow {
+  transform: translate(10px, -10px);
 }
 
-.contact-description {
-  color: #aaa;
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
-  line-height: 1.4;
-}
-
-/* Sosyal Medya Bölümü */
-.social-section {
-  text-align: center;
-}
-
-.social-subtitle {
-  color: #ccc;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
-
-.social-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.social-link {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  padding: 1.5rem;
-  border-radius: 1rem;
+.contact-bar {
+  margin-top: 96px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(233, 69, 96, 0.1);
-  box-shadow: 0 5px 15px rgba(15, 52, 96, 0.2);
+  border-top: 1.5px solid var(--ink);
+  padding-top: 20px;
 }
 
-.social-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(233, 69, 96, 0.3);
-  border-color: rgba(233, 69, 96, 0.3);
-}
-
-.social-icon {
-  font-size: 2rem;
-  color: #e94560;
-  background: rgba(233, 69, 96, 0.1);
-  padding: 0.8rem;
-  border-radius: 50%;
+.contact-email-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  min-width: 50px;
-  height: 50px;
+  gap: 8px 16px;
 }
 
-.social-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.social-name {
-  color: #f5f5f5;
-  font-weight: 600;
-  font-size: 1.1rem;
-}
-
-.social-description {
-  color: #aaa;
-  font-size: 0.9rem;
-}
-
-/* CTA Bölümü */
-.cta-section {
-  text-align: center;
-}
-
-.cta-card {
-  background: linear-gradient(135deg, #e94560 0%, #ff6f91 100%);
-  padding: 3rem 2rem;
-  border-radius: 2rem;
-  color: white;
-  box-shadow: 0 20px 40px rgba(233, 69, 96, 0.3);
-}
-
-.cta-card h3 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
-}
-
-.cta-card p {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-  opacity: 0.95;
-}
-
-.cta-button {
+.contact-email {
   display: inline-flex;
   align-items: center;
-  background: white;
-  color: #e94560;
-  padding: 1rem 2rem;
-  border-radius: 3rem;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 1.5px;
+}
+
+.contact-email:hover {
+  text-decoration-thickness: 3px;
+}
+
+.copy-btn {
+  min-height: 44px;
+  min-width: 104px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s var(--ease-out);
+}
+
+.copy-btn:hover,
+.copy-btn--copied {
+  background: var(--ink);
+  color: var(--accent);
+}
+
+.copy-btn:active {
+  transform: scale(0.95);
+}
+
+.contact-socials {
+  list-style: none;
+  margin: 0 -12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.contact-socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-.cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-  background: #f8f8f8;
+.contact-copy {
+  margin: 32px 0 0;
+  font-size: 12px;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .contact-container {
-    padding: 0 1rem;
+@media (max-width: 600px) {
+  .contact-inner {
+    padding-top: 80px;
   }
-  
-  .contact-header h1 {
-    font-size: 2.5rem;
-  }
-  
-  .contact-subtitle {
-    font-size: 1.1rem;
-  }
-  
-  .contact-content {
-    gap: 3rem;
-  }
-  
-  .contact-info-cards {
-    grid-template-columns: 1fr;
-  }
-  
-  .social-links {
-    grid-template-columns: 1fr;
-  }
-  
-  .cta-card {
-    padding: 2rem 1.5rem;
-  }
-  
-  .cta-card h3 {
-    font-size: 1.7rem;
-  }
-}
 
-@media (max-width: 480px) {
-  .contact-info-card {
-    flex-direction: column;
-    text-align: center;
+  .contact-bar {
+    margin-top: 64px;
   }
-  
-  .contact-details {
-    text-align: center;
+
+  .contact-email {
+    font-size: 17px;
+  }
+
+  .contact-socials {
+    margin-left: -12px;
   }
 }
-  
