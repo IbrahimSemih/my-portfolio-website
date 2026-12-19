@@ -1,4 +1,8 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
+import ScreenshotGallery from '../components/ScreenshotGallery';
+import packmixerMixer from '../assets/projects/packmixer/mixer.webp';
+import packmixerPicker from '../assets/projects/packmixer/texture-picker.webp';
+import packmixerHome from '../assets/projects/packmixer/home.webp';
 import './Projects.css';
 
 /* ---------- Card artwork ---------- */
@@ -146,9 +150,48 @@ const sides = [
     index: '02',
     title: 'Web',
     hint: 'Sites & tools',
-    stack: 'React · Vite · Node.js · Python',
+    stack: 'React · TypeScript · Vite · Node.js · Python',
     idle: BrowserIdle,
     projects: [
+      {
+        id: 'packmixer',
+        title: 'PackMixer',
+        desc: 'Mix the best parts of your favourite Minecraft texture packs into one, right in the browser.',
+        features: [
+          'Packs split into 18 categories: take the sword from one, the armour from another, or pick texture by texture',
+          'Mixing runs on your own device with no file uploads, and a game-like scene previews every change live',
+          'Converts packs between Minecraft Java 1.8.9 and 1.21+ to match the version you choose',
+          'Premium plan with a cloud library, payments in 5 currencies and 8 languages, including right-to-left Arabic',
+        ],
+        tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Web Workers', 'Cloudflare Workers', 'Supabase', 'Polar', 'Vitest'],
+        store: 'packmixer.net',
+        url: 'https://packmixer.net',
+        featured: true,
+        // The first screenshot is also the card cover.
+        shots: [
+          {
+            src: packmixerHome,
+            width: 2000,
+            height: 1125,
+            caption: 'Home page and pack upload',
+            alt: 'PackMixer home page with a drop area for texture pack zip files and folders',
+          },
+          {
+            src: packmixerMixer,
+            width: 2000,
+            height: 1125,
+            caption: 'Mixer with live preview',
+            alt: 'PackMixer editor: a game-like scene previews the mixed pack next to the recipe and export options',
+          },
+          {
+            src: packmixerPicker,
+            width: 2000,
+            height: 1125,
+            caption: 'Texture-by-texture picker',
+            alt: 'PackMixer block picker comparing cobblestone, dirt, grass, planks and stone textures from three packs',
+          },
+        ],
+      },
       {
         id: 'documatch',
         title: 'DocuMatch',
@@ -199,16 +242,22 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 /* ---------- Project card ---------- */
 
-function ProjectCard({ id, title, desc, features, tags, store, url, art, order }) {
+function ProjectCard({ id, title, desc, features, tags, store, url, art, shots, featured, order }) {
   const [open, setOpen] = useState(false);
   const Art = art;
   const detailsId = `proj-${id}-details`;
 
   return (
-    <article className={`proj${open ? ' proj--open' : ''}`} style={{ '--order': order }}>
-      <div className="art-wrap" aria-hidden="true">
-        <Art />
-      </div>
+    <article className={`proj${featured ? ' proj--featured' : ''}${open ? ' proj--open' : ''}`} style={{ '--order': order }}>
+      {shots ? (
+        <div className="art-wrap">
+          <img className="art art-shot" src={shots[0].src} alt={shots[0].alt} width={shots[0].width} height={shots[0].height} />
+        </div>
+      ) : (
+        <div className="art-wrap" aria-hidden="true">
+          <Art />
+        </div>
+      )}
 
       <h3 className="proj-title">
         <button
@@ -232,6 +281,7 @@ function ProjectCard({ id, title, desc, features, tags, store, url, art, order }
               <li key={f}>{f}</li>
             ))}
           </ul>
+          {shots?.length > 1 && <ScreenshotGallery title={title} shots={shots} />}
         </div>
       </div>
 

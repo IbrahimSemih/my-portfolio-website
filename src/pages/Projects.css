@@ -3,6 +3,7 @@
 .work {
   padding-top: 120px;
   padding-bottom: 40px;
+  overflow-x: clip; /* the tab slide-in must not widen the page; clip keeps sticky working */
 }
 
 .work-head {
@@ -319,6 +320,21 @@
   box-shadow: 6px 8px 0 var(--accent);
 }
 
+/* Full-width card for a project with wide screenshots */
+.proj--featured {
+  flex-basis: 100%;
+}
+
+.proj--featured .proj-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px 24px;
+}
+
+.proj--featured .proj-tags {
+  flex: 1 1 240px;
+}
+
 .proj-title {
   margin: 4px 0 0;
   font-size: 26px;
@@ -572,6 +588,13 @@
   border-radius: 16px;
   overflow: hidden;
   display: flex;
+}
+
+/* Real screenshot instead of an illustration */
+.art-shot {
+  width: 100%;
+  height: auto;
+  background: var(--art-ink);
 }
 
 .art-block {
