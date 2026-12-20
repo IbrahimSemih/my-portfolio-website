@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useLang } from '../i18n';
 import './ScreenshotGallery.css';
 
 const isPortrait = ({ width, height }) => height > width;
@@ -17,6 +18,7 @@ function Lightbox({ title, shots, start, onClose }) {
   const dialogRef = useRef(null);
   const touchX = useRef(null);
   const [index, setIndex] = useState(start);
+  const { t } = useLang();
   const shot = shots[index];
 
   useEffect(() => {
@@ -52,7 +54,7 @@ function Lightbox({ title, shots, start, onClose }) {
     <dialog
       ref={dialogRef}
       className="lightbox"
-      aria-label={`${title} screenshots`}
+      aria-label={t({ en: `${title} screenshots`, tr: `${title} ekran görüntüleri` })}
       onClose={onClose}
       onClick={(e) => {
         // Backdrop, or the empty space beside the image
@@ -74,15 +76,15 @@ function Lightbox({ title, shots, start, onClose }) {
           <span className="lightbox-actions">
             {shots.length > 1 && (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot">
+                <button type="button" onClick={() => step(-1)} aria-label={t({ en: 'Previous screenshot', tr: 'Önceki ekran görüntüsü' })}>
                   <Chevron flip />
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next screenshot">
+                <button type="button" onClick={() => step(1)} aria-label={t({ en: 'Next screenshot', tr: 'Sonraki ekran görüntüsü' })}>
                   <Chevron />
                 </button>
               </>
             )}
-            <button type="button" onClick={close} aria-label="Close screenshots">
+            <button type="button" onClick={close} aria-label={t({ en: 'Close screenshots', tr: 'Ekran görüntülerini kapat' })}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
@@ -97,15 +99,16 @@ function Lightbox({ title, shots, start, onClose }) {
 
 function ScreenshotGallery({ title, shots }) {
   const [start, setStart] = useState(null);
+  const { t } = useLang();
   // Phone screens are narrow, so they all fit on one row.
   const columns = isPortrait(shots[0]) ? Math.min(shots.length, 5) : 3;
 
   return (
     <>
-      <ul className="shots" style={{ '--columns': columns }} aria-label={`${title} screenshots`}>
+      <ul className="shots" style={{ '--columns': columns }} aria-label={t({ en: `${title} screenshots`, tr: `${title} ekran görüntüleri` })}>
         {shots.map(({ src, caption, width, height }, i) => (
           <li key={src}>
-            <button type="button" className="shot" onClick={() => setStart(i)} aria-label={`Enlarge screenshot: ${caption}`}>
+            <button type="button" className="shot" onClick={() => setStart(i)} aria-label={t({ en: `Enlarge screenshot: ${caption}`, tr: `Ekran görüntüsünü büyüt: ${caption}` })}>
               <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" />
             </button>
           </li>

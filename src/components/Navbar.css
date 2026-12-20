@@ -43,10 +43,50 @@
   transform: translateY(-4px);
 }
 
+.navbar-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .navbar-links {
   display: flex;
   gap: 8px;
-  margin-right: -12px;
+}
+
+/* EN / TR: two pressed-state buttons in one pill */
+.lang-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+.lang-switch button {
+  min-width: 40px;
+  min-height: 37px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.lang-switch button:hover {
+  background: var(--stone);
+}
+
+.lang-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  cursor: default;
 }
 
 /* 44px touch target, text stays visually compact */
@@ -63,12 +103,49 @@
   background-size: 100% 1.5px;
 }
 
+/* Phones: tighter labels so the links and the language switch share one row,
+   in Turkish too, where the labels run longer */
 @media (max-width: 480px) {
+  .navbar-inner {
+    gap: 12px;
+  }
+
+  .navbar-end {
+    gap: 4px;
+  }
+
   .navbar-links {
     gap: 0;
   }
 
+  /* .navbar prefix: these must beat the shared .mono text size */
+  .navbar .navbar-links,
+  .navbar .lang-switch {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
   .navbar-links a {
-    padding: 0 10px;
+    padding: 0 6px;
+  }
+
+  .lang-switch button {
+    min-width: 32px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar .navbar-links,
+  .navbar .lang-switch {
+    font-size: 11px;
+  }
+
+  .navbar-links a {
+    padding: 0 4px;
+  }
+
+  .lang-switch button {
+    min-width: 29px;
   }
 }

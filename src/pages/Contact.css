@@ -113,9 +113,19 @@
 .contact-socials a {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   padding: 0 12px;
   text-decoration: none;
+}
+
+.social-icon {
+  flex: none;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.contact-socials a:hover .social-icon {
+  transform: translateY(-2px) rotate(-8deg);
 }
 
 .contact-copy {
